@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use mdquiz, please cite it using the metadata below."
+type: software
+title: "mdquiz"
+abstract: >-
+  Author quiz questions as Markdown + YAML and export them as printable Word
+  exams, a print-ready Markdown sheet, or a Canvas New Quizzes QTI package.
+authors:
+  - family-names: Lionelle
+    given-names: Albert
+version: 0.2.0
+date-released: 2026-09-21
+license: MIT
+repository-code: "https://github.com/lionelle/mdquiz"
+keywords:
+  - quiz
+  - markdown
+  - canvas
+  - qti
+  - education

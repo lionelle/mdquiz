@@ -194,6 +194,19 @@ The quality bar (enforced by clippy, the pre-commit hook, and CI): functions
 ≤ 30 lines, docs on every item, zero warnings, no uncaught panics, no `unsafe`.
 See [`CLAUDE.md`](CLAUDE.md) for the full working agreement.
 
+## Author
+
+Created and maintained by **Albert Lionelle**
+([@lionelle](https://github.com/lionelle)). Bug reports and feature requests
+are welcome on [GitHub Issues](https://github.com/lionelle/mdquiz/issues).
+
+Much of the code and the sample question banks were written with
+[Claude Code](https://claude.com/claude-code).
+
+If you use mdquiz in teaching or research, you can cite it with the
+"Cite this repository" button on GitHub, which reads
+[`CITATION.cff`](CITATION.cff).
+
 ## License
 
 Licensed under the [MIT License](LICENSE).
