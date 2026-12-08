@@ -7,7 +7,29 @@ from every `*.md` file inside it (files are ordered by filename, so the numeric
 prefixes control question order). Add `-r`/`--recursive` to gather nested
 subdirectories into a single bank — e.g. `export samples/ -r` builds one bank
 from all of these; READMEs and partials (files without front-matter) are
-skipped. See [`../docs/exporting.md`](../docs/exporting.md).
+skipped. (That now includes the two full course samples described below,
+742 questions between them.) See
+[`../docs/exporting.md`](../docs/exporting.md).
+
+### Full courses, generated with Claude
+
+Two folders are a different kind of sample: not one feature per folder, but
+complete sets of item banks for a whole course.
+
+- [`python-course/`](python-course/): **12 banks, 356 questions** for an
+  introductory Python course.
+- [`c-data-structures-course/`](c-data-structures-course/): **11 banks, 386
+  questions** for a course on C, memory, algorithms and data structures. It
+  is the largest Graphviz example here: about 200 files draw linked lists,
+  stack frames, hash tables, trees and graphs as ` ```dot ` blocks.
+
+Both were made the same way. Claude generated the questions in `mdquiz`
+format from the course's lecture transcripts, with several variations of each.
+Two independent "student" agents then answered them using only the
+transcripts, any disagreement with the key was reviewed, and the instructor
+reviewed the banks last. Each folder's README covers how it was made, the
+conventions the generator followed, and how to export it one module at a
+time.
 
 ```bash
 # Canvas New Quizzes item bank (zipped QTI package) — the main export:

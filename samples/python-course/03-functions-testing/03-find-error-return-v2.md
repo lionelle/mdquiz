@@ -1,0 +1,27 @@
+---
+id: m03-find-error-return-v2
+title: Find the error - print vs return
+kind: multiple_select
+points: 1
+tags: [module-03, debugging]
+choices:
+  - text: "Line 1"
+  - text: "Line 2"
+  - text: "Line 3"
+    correct: true
+  - text: "Line 5"
+  - text: "Line 6"
+feedback:
+  general: "Line 3 prints the result but never returns it, so `cube(3)` evaluates to `None`. On line 6, `None + 10` raises a `TypeError`. Change line 3 to `return result`."
+---
+
+This program should print `37`, but it crashes. Select **every** line that must be changed to fix it.
+
+```
+1  def cube(n: int) -> int:
+2      result = n ** 3
+3      print(result)
+4
+5  answer = cube(3)
+6  print(answer + 10)
+```

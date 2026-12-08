@@ -142,6 +142,10 @@ With enough questions you get `exam-A.docx` and `exam-A-key.docx` through to
 
 The [`samples/`](samples/) directory has a ready-to-export bank for every
 question type — try `mdquiz export samples/multiple-choice/ --output mc.zip`.
+For something at full scale, [`samples/python-course/`](samples/python-course/)
+and [`samples/c-data-structures-course/`](samples/c-data-structures-course/)
+hold complete banks for two courses, which Claude generated from lecture
+transcripts.
 
 ## How it works
 
@@ -169,7 +173,11 @@ usually what you want for a paper exam.
   [quiz specs](docs/quizzes.md) (the blueprint for a printable exam).
 - **[`samples/`](samples/)** — runnable example banks, one directory per
   feature, plus [`samples/exam.yaml`](samples/exam.yaml): a worked quiz spec
-  you can build a three-variant paper exam from.
+  you can build a three-variant paper exam from, and
+  [`samples/python-course/`](samples/python-course/) and
+  [`samples/c-data-structures-course/`](samples/c-data-structures-course/):
+  two whole courses' worth of banks that Claude generated from lecture
+  transcripts.
 - **[`CHANGELOG.md`](CHANGELOG.md)** — what changed in each release, and the
   known limitations of the current one.
 
