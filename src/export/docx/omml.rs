@@ -656,10 +656,7 @@ fn render_table(node: roxmltree::Node<'_, '_>, latex: &str, out: &mut String) ->
         }
         let _ = write!(body, "<m:mr>{cells}</m:mr>");
     }
-    let alignment = rows
-        .first()
-        .map(|row| column_alignment(*row))
-        .unwrap_or_default();
+    let alignment = rows.first().map_or_default(|row| column_alignment(*row));
     let properties = format!(
         r#"<m:mPr><m:baseJc m:val="center"/><m:plcHide m:val="1"/><m:mcs>{alignment}</m:mcs></m:mPr>"#
     );

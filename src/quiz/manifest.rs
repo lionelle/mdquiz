@@ -198,8 +198,7 @@ mod tests {
                 let options = variant
                     .items
                     .first()
-                    .map(|item| item.options.join(", "))
-                    .unwrap_or_default();
+                    .map_or_default(|item| item.options.join(", "));
                 format!("{label}: {options}")
             })
             .collect()
@@ -218,8 +217,7 @@ mod tests {
         let printed = exam
             .items
             .first()
-            .map(ExamItem::presented_options)
-            .unwrap_or_default();
+            .map_or_default(ExamItem::presented_options);
         let manifest = Manifest::of(
             &Assembly {
                 exams: vec![exam],
@@ -231,8 +229,7 @@ mod tests {
             .variants
             .first()
             .and_then(|variant| variant.items.first())
-            .map(|item| item.options.clone())
-            .unwrap_or_default();
+            .map_or_default(|item| item.options.clone());
         assert_eq!(recorded, ["Run", "Compile", "Link"]);
         assert_eq!(recorded, printed, "the record and the sheet disagree");
     }

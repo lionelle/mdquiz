@@ -579,7 +579,7 @@ pub(super) mod tests {
         let mut media = Media::new(&supplied);
         assert!(media.drawing("https://example.test/f.png", "").is_none());
         assert!(media.drawing("missing.png", "").is_none());
-        assert!(media.parts().is_empty());
+        crate::test_util::assert_empty(&media.parts());
     }
 
     #[test]

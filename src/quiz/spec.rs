@@ -797,13 +797,13 @@ mod tests {
     fn likely_identical_variants_warn() {
         let warnings = pool_spec("3", 5).check_pools(&[6]).expect("possible");
         assert_eq!(warnings.len(), 1);
-        let warning = warnings.first().map(String::as_str).unwrap_or_default();
+        let warning = warnings.first().map_or_default(String::as_str);
         assert!(warning.contains("same questions"), "{warning}");
         assert!(warning.contains("20 distinct"), "{warning}");
         // A deep enough pool draws quietly.
-        assert!(pool_spec("5", 5).check_pools(&[30]).expect("ok").is_empty());
+        crate::test_util::assert_empty(&pool_spec("5", 5).check_pools(&[30]).expect("ok"));
         // A single variant can never collide with itself.
-        assert!(pool_spec("3", 1).check_pools(&[4]).expect("ok").is_empty());
+        crate::test_util::assert_empty(&pool_spec("3", 1).check_pools(&[4]).expect("ok"));
     }
 
     #[test]
@@ -822,7 +822,7 @@ mod tests {
         let warnings = spec
             .check_pools(&[12])
             .expect("shuffling is a real difference");
-        let warning = warnings.first().map(String::as_str).unwrap_or_default();
+        let warning = warnings.first().map_or_default(String::as_str);
         assert!(warning.contains("order of their choices"), "{warning}");
     }
 
@@ -859,7 +859,7 @@ mod tests {
         let spec = Spec::from_yaml(yaml).expect("parses");
         // 50 choose 25 is ~1.26e14, far more than the variants asked for, but
         // the count saturates at the cap — which must not read as "too few".
-        assert!(spec.check_pools(&[50]).expect("plenty").is_empty());
+        crate::test_util::assert_empty(&spec.check_pools(&[50]).expect("plenty"));
     }
 
     #[test]
@@ -907,7 +907,7 @@ mod tests {
     /// 4.99% and stays quiet.
     fn the_collision_warning_fires_at_five_percent() {
         let warnings = pool_spec("1", 5).check_pools(&[196]).expect("possible");
-        let warning = warnings.first().map(String::as_str).unwrap_or_default();
+        let warning = warnings.first().map_or_default(String::as_str);
         assert!(
             warning.starts_with("5% chance two of the 5 variants"),
             "{warning}"
@@ -931,7 +931,7 @@ mod tests {
         let warnings = spec
             .check_pools(&[4, 4])
             .expect("shuffling is a difference");
-        let warning = warnings.first().map(String::as_str).unwrap_or_default();
+        let warning = warnings.first().map_or_default(String::as_str);
         assert!(warning.contains("order of their choices"), "{warning}");
         let plain = shuffled.replace("    shuffle_choices: true\n", "");
         let error = Spec::from_yaml(&plain)
@@ -1016,10 +1016,10 @@ mod tests {
         // 3 x 3 x 3 = 27 possible exams. Enough to build 5 variants, but five
         // draws from 27 still collide about a third of the time, so it warns.
         let warnings = spec.check_pools(&[3, 3, 3]).expect("possible");
-        let warning = warnings.first().map(String::as_str).unwrap_or_default();
+        let warning = warnings.first().map_or_default(String::as_str);
         assert!(warning.contains("27 distinct"), "{warning}");
         // 10 x 10 x 10 = 1000: deep enough to draw 5 variants quietly.
-        assert!(spec.check_pools(&[10, 10, 10]).expect("ok").is_empty());
+        crate::test_util::assert_empty(&spec.check_pools(&[10, 10, 10]).expect("ok"));
         // 2 x 1 x 1 = 2 possible exams: cannot make 5 distinct variants at all.
         // Asserted by reason, not just `is_err`: an unrelated fault in the
         // short-pool check would otherwise fail this test for the wrong cause.

@@ -876,14 +876,14 @@ mod tests {
     fn only_with_figure(markdown: &str) -> String {
         let mut rendered = rendered_with(markdown, &figure()).expect("renders");
         assert_eq!(rendered.len(), 1, "expected one paragraph: {rendered:?}");
-        rendered.pop().map(|block| block.runs).unwrap_or_default()
+        rendered.pop().map_or_default(|block| block.runs)
     }
 
     /// The runs of the single paragraph `markdown` renders to.
     fn only(markdown: &str) -> String {
         let mut rendered = rendered(markdown).expect("renders");
         assert_eq!(rendered.len(), 1, "expected one paragraph: {rendered:?}");
-        rendered.pop().map(|block| block.runs).unwrap_or_default()
+        rendered.pop().map_or_default(|block| block.runs)
     }
 
     #[test]
@@ -1617,7 +1617,7 @@ mod tests {
     /// so the path stays visible on the page for the author to chase.
     fn an_unsupplied_image_falls_back_to_its_source() {
         let mut rendered = rendered_with("![fig](missing.png)", &figure()).expect("renders");
-        let runs = rendered.pop().map(|block| block.runs).unwrap_or_default();
+        let runs = rendered.pop().map_or_default(|block| block.runs);
         assert!(!runs.contains("<w:drawing>"), "{runs}");
         assert!(runs.contains("![fig](missing.png)"), "{runs}");
     }
@@ -1628,7 +1628,7 @@ mod tests {
     fn a_remote_image_falls_back_to_its_source() {
         let source = "![fig](https://example.test/f.png)";
         let mut rendered = rendered_with(source, &figure()).expect("renders");
-        let runs = rendered.pop().map(|block| block.runs).unwrap_or_default();
+        let runs = rendered.pop().map_or_default(|block| block.runs);
         assert!(!runs.contains("<w:drawing>"), "{runs}");
         assert!(runs.contains("example.test"), "{runs}");
     }
@@ -1684,7 +1684,7 @@ mod tests {
         ];
         let mut rendered =
             rendered_with("![a](one.png) then ![b](two.png)", &images).expect("renders");
-        let runs = rendered.pop().map(|block| block.runs).unwrap_or_default();
+        let runs = rendered.pop().map_or_default(|block| block.runs);
         assert_eq!(runs.matches("<w:drawing>").count(), 2, "{runs}");
         assert!(runs.contains(r#"r:embed="rIdImage1""#), "{runs}");
         assert!(runs.contains(r#"r:embed="rIdImage2""#), "{runs}");
@@ -1699,10 +1699,7 @@ mod tests {
         let mut refs = Refs::new(&images);
         let source = "see ![f](figure.png) and [the rubric](https://x.example)";
         let rendered = paragraphs(source, &mut refs).expect("renders");
-        let runs = rendered
-            .first()
-            .map(|block| block.runs.clone())
-            .unwrap_or_default();
+        let runs = rendered.first().map_or_default(|block| block.runs.clone());
         assert!(!runs.contains("<w:drawing>"), "{runs}");
         assert!(runs.contains("![f](figure.png)"), "{runs}");
         assert!(
@@ -1729,12 +1726,9 @@ mod tests {
         let mut refs = Refs::new(&images);
         let source = "[![alt](figure.png)](https://x.example)";
         let rendered = paragraphs(source, &mut refs).expect("renders");
-        let runs = rendered
-            .first()
-            .map(|block| block.runs.clone())
-            .unwrap_or_default();
+        let runs = rendered.first().map_or_default(|block| block.runs.clone());
         assert!(!runs.contains("<w:drawing>"), "{runs}");
-        assert!(refs.media.parts().is_empty());
+        crate::test_util::assert_empty(&refs.media.parts());
     }
 
     #[test]
@@ -1766,7 +1760,7 @@ mod tests {
         let images = vec![("generated/mermaid-ab.png".to_owned(), svg.to_vec())];
         let mut rendered =
             rendered_with("![flow](generated/mermaid-ab.png)", &images).expect("renders");
-        let runs = rendered.pop().map(|block| block.runs).unwrap_or_default();
+        let runs = rendered.pop().map_or_default(|block| block.runs);
         assert!(!runs.contains("<w:drawing>"), "{runs}");
         assert!(runs.contains("generated/mermaid-ab.png"), "{runs}");
     }

@@ -1276,11 +1276,11 @@ mod tests {
             blank_markers("a {{one}} b {{two}} c {{one}}"),
             ["one", "two"]
         );
-        assert!(blank_markers("no markers here").is_empty());
+        crate::test_util::assert_empty(&blank_markers("no markers here"));
         // Unclosed marker and empty/whitespace markers yield nothing.
-        assert!(blank_markers("a {{open").is_empty());
-        assert!(blank_markers("x {{}} y").is_empty());
-        assert!(blank_markers("x {{   }} y").is_empty());
+        crate::test_util::assert_empty(&blank_markers("a {{open"));
+        crate::test_util::assert_empty(&blank_markers("x {{}} y"));
+        crate::test_util::assert_empty(&blank_markers("x {{   }} y"));
     }
 
     #[test]
@@ -1325,7 +1325,7 @@ mod tests {
         assert_eq!(question.prompt, "Binary search needs a sorted array.");
         assert!((question.points - 1.0).abs() < f64::EPSILON);
         assert_eq!(question.title, None);
-        assert!(question.tags.is_empty());
+        crate::test_util::assert_empty(&question.tags);
         assert!(matches!(
             question.kind,
             QuestionKind::TrueFalse(TrueFalse { answer: true })

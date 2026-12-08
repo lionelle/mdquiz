@@ -308,7 +308,7 @@ mod tests {
         assert!(prompt(&b).contains("![diagram](generated/mermaid-"));
         assert!(prompt(&b).contains(".png)") && !prompt(&b).contains("```mermaid"));
         assert_eq!(outcome.images.len(), 1);
-        assert!(outcome.warnings.is_empty());
+        crate::test_util::assert_empty(&outcome.warnings);
         // The bundle path in the prompt matches the generated image path.
         let path = outcome.images.first().map_or("", |(p, _)| p.as_str());
         assert!(prompt(&b).contains(path));
@@ -321,7 +321,7 @@ mod tests {
         let render = ok_renderer();
         let outcome = render_diagrams(&mut b.items, &render, DiagramFormat::Png);
         assert!(prompt(&b).contains("```rust"));
-        assert!(outcome.images.is_empty());
+        crate::test_util::assert_empty(&outcome.images);
     }
 
     #[test]
@@ -341,7 +341,7 @@ mod tests {
         let render = |_language: DiagramLanguage, _source: &str| Err("mmdc not found".to_owned());
         let outcome = render_diagrams(&mut b.items, &render, DiagramFormat::Png);
         assert!(prompt(&b).contains("```mermaid"));
-        assert!(outcome.images.is_empty());
+        crate::test_util::assert_empty(&outcome.images);
         assert_eq!(outcome.warnings.len(), 1);
         let warning = outcome.warnings.first().map_or("", String::as_str);
         assert!(warning.contains("mmdc not found") && warning.contains("mermaid diagram"));
@@ -628,7 +628,7 @@ mod tests {
             Err("dot not found".to_owned())
         };
         let outcome = render_diagrams(&mut b.items, &render, DiagramFormat::Png);
-        assert!(outcome.images.is_empty());
+        crate::test_util::assert_empty(&outcome.images);
         assert_eq!(outcome.warnings.len(), 1, "{:?}", outcome.warnings);
         assert_eq!(attempts.get(), 1, "the tool was run again after refusing");
         // Both blocks are still left as source, cached failure or not.

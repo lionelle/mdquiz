@@ -940,10 +940,7 @@ mod tests {
             if name == "[Content_Types].xml" {
                 continue;
             }
-            let extension = name
-                .rsplit_once('.')
-                .map(|(_, ext)| ext)
-                .unwrap_or_default();
+            let extension = name.rsplit_once('.').map_or_default(|(_, ext)| ext);
             let by_extension = types.contains(&format!(r#"Extension="{extension}""#));
             let by_name = types.contains(&format!(r#"PartName="/{name}""#));
             assert!(by_extension || by_name, "no content type declares {name}");
@@ -1341,8 +1338,7 @@ mod tests {
         let margins = document
             .split_once("<w:pgMar ")
             .and_then(|(_, rest)| rest.split_once("/>"))
-            .map(|(attrs, _)| attrs.to_owned())
-            .unwrap_or_default();
+            .map_or_default(|(attrs, _)| attrs.to_owned());
         for attribute in [
             "top", "right", "bottom", "left", "header", "footer", "gutter",
         ] {

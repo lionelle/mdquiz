@@ -5,6 +5,20 @@ Notable changes to mdquiz. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — while the version
 is `0.x`, a minor bump may break the library API.
 
+## [Unreleased]
+
+### Changed
+
+- The minimum supported Rust version is now **1.100**, the stable release CI
+  builds and tests against. Its clippy adds lints the code base now satisfies.
+
+### Added
+
+- Two full-course sample sets, generated with Claude from lecture transcripts:
+  [`samples/python-course/`](samples/python-course/) and
+  [`samples/c-data-structures-course/`](samples/c-data-structures-course/).
+- `CITATION.cff`, so GitHub offers a "Cite this repository" button.
+
 ## [0.2.0] — 2026-09-21
 
 The first release published to crates.io. `0.1.0` existed only in the

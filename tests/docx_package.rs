@@ -11,11 +11,6 @@
 //! conversion check is `#[ignore]`d: it needs `LibreOffice`, so it is opt-in
 //! via `cargo test -- --ignored` and does **not** run automatically. Asking for
 //! it means run it or fail; it will not quietly skip.
-#![expect(
-    clippy::expect_used,
-    reason = "clippy.toml allows expect in tests, but that allowance does not \
-              reach helper fns in an integration-test crate; this file is all test code"
-)]
 
 use std::io::Read as _;
 use std::path::Path;

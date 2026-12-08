@@ -259,14 +259,18 @@ mod tests {
         let kept = within_group(src.clone(), 5, &mut SampleRng::seeded(3));
         assert_eq!(kept, src);
         assert_eq!(within_group(src.clone(), 2, &mut SampleRng::seeded(3)), src);
-        assert!(within_group(Vec::<Source>::new(), 3, &mut SampleRng::seeded(3)).is_empty());
+        crate::test_util::assert_empty(&within_group(
+            Vec::<Source>::new(),
+            3,
+            &mut SampleRng::seeded(3),
+        ));
     }
 
     #[test]
     /// A zero limit keeps nothing rather than everything.
     fn within_group_with_a_zero_limit_keeps_nothing() {
         let src = sources(&["a/1.md", "a/2.md"]);
-        assert!(within_group(src, 0, &mut SampleRng::seeded(3)).is_empty());
+        crate::test_util::assert_empty(&within_group(src, 0, &mut SampleRng::seeded(3)));
     }
 
     #[test]

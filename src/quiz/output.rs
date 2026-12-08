@@ -195,8 +195,7 @@ mod tests {
             files
                 .iter()
                 .find(|file| file.name == name)
-                .map(|file| String::from_utf8_lossy(&file.bytes).into_owned())
-                .unwrap_or_default()
+                .map_or_default(|file| String::from_utf8_lossy(&file.bytes).into_owned())
         };
         assert_ne!(
             key_of("exam-A-key.docx"),

@@ -641,8 +641,7 @@ mod tests {
         let spaces: Vec<usize> = assembly
             .exams
             .first()
-            .map(|exam| exam.items.iter().map(|item| item.answer_space).collect())
-            .unwrap_or_default();
+            .map_or_default(|exam| exam.items.iter().map(|item| item.answer_space).collect());
         assert_eq!(spaces, [2, 9]);
     }
 
@@ -925,11 +924,7 @@ mod tests {
     fn pool_validation_reaches_the_caller() {
         let yaml = "name: E\nvariants: 5\ngroups:\n  - dir: t\n    take: 3\n";
         let assembly = run(yaml, simple_tree("t", 6), 1);
-        let warning = assembly
-            .warnings
-            .first()
-            .map(String::as_str)
-            .unwrap_or_default();
+        let warning = assembly.warnings.first().map_or_default(String::as_str);
         assert!(warning.contains("same questions"), "{warning}");
 
         // And a folder that cannot supply its `take:` is an error, not a warning.

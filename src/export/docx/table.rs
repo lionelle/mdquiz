@@ -234,7 +234,7 @@ fn row_cells(
 ) -> Result<Option<Vec<Cell>>> {
     let mut cells = Vec::new();
     for column in 0..columns {
-        let events = row.get(column).map(Vec::as_slice).unwrap_or_default();
+        let events = row.get(column).map_or_default(Vec::as_slice);
         let Some(cell) = cell(events, alignments.get(column), header, refs)? else {
             return Ok(None);
         };
@@ -327,8 +327,7 @@ mod tests {
         rendered
             .into_iter()
             .next()
-            .map(|block| block.runs)
-            .unwrap_or_default()
+            .map_or_default(|block| block.runs)
     }
 
     /// The text inside every `w:t` of `xml`, in order.

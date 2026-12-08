@@ -30,5 +30,7 @@ pub mod model;
 pub mod parse;
 pub mod path;
 pub mod quiz;
+#[cfg(test)]
+mod test_util;
 
 pub use error::{Error, Result};

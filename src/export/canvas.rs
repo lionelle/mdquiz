@@ -1552,13 +1552,13 @@ mod tests {
         let note = reminders.first().expect("one reminder");
         assert!(note.contains("fitb") && note.contains("\"n\""));
         // A non-regex fill-in-blank bank produces no reminders.
-        assert!(import_reminders(&fill_in_blank_bank(Feedback::default())).is_empty());
+        crate::test_util::assert_empty(&import_reminders(&fill_in_blank_bank(Feedback::default())));
     }
 
     #[test]
     /// A bank with no fill-in-the-blank questions yields no import reminders.
     fn non_fitb_bank_has_no_reminders() {
-        assert!(import_reminders(&true_false_bank(true, "Q?")).is_empty());
+        crate::test_util::assert_empty(&import_reminders(&true_false_bank(true, "Q?")));
     }
 
     #[test]
@@ -2053,7 +2053,7 @@ mod tests {
             local_image_paths(&bank.items),
             ["first.png", "shared.png", "second.png"]
         );
-        assert!(local_image_paths(&[]).is_empty());
+        crate::test_util::assert_empty(&local_image_paths(&[]));
     }
 
     #[test]
@@ -2085,7 +2085,9 @@ mod tests {
             ],
             distractors: Vec::new(),
         };
-        assert!(local_image_paths(&matching_bank(matching, Feedback::default()).items).is_empty());
+        crate::test_util::assert_empty(&local_image_paths(
+            &matching_bank(matching, Feedback::default()).items,
+        ));
     }
 
     #[test]
@@ -2133,7 +2135,7 @@ mod tests {
         let bank = image_bank("```dot\ndigraph { a -> b; }\n```");
         let xml = assessment_xml("a", &bank).expect("renders");
         assert!(xml.contains("language-dot") && xml.contains("digraph"));
-        assert!(local_image_paths(&bank.items).is_empty());
+        crate::test_util::assert_empty(&local_image_paths(&bank.items));
     }
 
     #[test]

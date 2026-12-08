@@ -55,7 +55,7 @@ Binary search requires its input array to be sorted.
 
 ## Install
 
-mdquiz is a Rust CLI. You need [Rust](https://rustup.rs) **1.96 or newer**
+mdquiz is a Rust CLI. You need [Rust](https://rustup.rs) **1.100 or newer**
 (`rustup update stable`).
 
 ```bash

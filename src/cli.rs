@@ -928,7 +928,8 @@ mod tests {
         fs::create_dir(&qdir).expect("qdir");
         let bank = true_false_bank("![e](../secret.png)");
         // The file exists outside `qdir`, so only the `..` guard can skip it.
-        assert!(load_images(&qdir, &bank.items).is_empty());
+        let loaded = load_images(&qdir, &bank.items);
+        assert!(loaded.is_empty(), "expected nothing, got {loaded:?}");
     }
 
     #[test]
