@@ -11,6 +11,9 @@ is `0.x`, a minor bump may break the library API.
 
 - The minimum supported Rust version is now **1.100**, the stable release CI
   builds and tests against. Its clippy adds lints the code base now satisfies.
+- The toolchain is pinned in `rust-toolchain.toml`, and CI installs exactly
+  that version rather than the latest stable, so a new Rust release can no
+  longer fail the build on unchanged code.
 
 ### Added
 
